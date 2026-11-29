@@ -27,3 +27,6 @@ print("Número de máq. sem química:", maq_faltam_quim)
 print("Número de máq. com química: ", maq_feitas_quim)
 
 print(quim_feita[["tag", "ambiente", "data_quimica"]])
+
+filtro = (tabela["data_preventiva"] == "2026-11-04") | (tabela["data_quimica"] == "2026-11-04")
+print(tabela[filtro][["tag", "ambiente", "data_preventiva", "data_quimica"]])
