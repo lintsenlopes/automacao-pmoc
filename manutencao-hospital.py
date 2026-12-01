@@ -47,3 +47,9 @@ quim_periodo = (tabela["data_quimica"] >= inicio) & (tabela["data_quimica"] <= f
 filtro = prev_periodo | quim_periodo
 
 print(tabela[filtro][["tag", "ambiente", "data_preventiva", "data_quimica"]])
+
+# Gera o relatório em excel
+tabela[filtro]["data_preventiva"].date_format = "DD-MM-YYYY"
+tabela[filtro]["data_quimica"].date_format = "DD-MM-YYYY"
+
+tabela[filtro].to_excel("relatorio-higienizacoes.xlsx", sheet_name="RELATÓRIO DE HIGIENIZAÇÕES", index=False, header=True)
