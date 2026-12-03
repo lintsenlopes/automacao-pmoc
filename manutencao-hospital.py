@@ -48,8 +48,14 @@ filtro = prev_periodo | quim_periodo
 
 print(tabela[filtro][["tag", "ambiente", "data_preventiva", "data_quimica"]])
 
-# Gera o relatório em excel
-tabela[filtro]["data_preventiva"].date_format = "DD-MM-YYYY"
-tabela[filtro]["data_quimica"].date_format = "DD-MM-YYYY"
+# Transforma as colunas de preventiva e quimica em datas abreviadas: AAAA-MM-DD
+tabela["data_preventiva"] = tabela["data_preventiva"].dt.date 
+tabela["data_quimica"] = tabela["data_quimica"].dt.date 
 
-tabela[filtro].to_excel("relatorio-higienizacoes.xlsx", sheet_name="RELATÓRIO DE HIGIENIZAÇÕES", index=False, header=True)
+# Gera o relatório em excel
+#"relatorio-higienizacoes.xlsx", sheet_name="RELATÓRIO DE HIGIENIZAÇÕES", index=False, header=True)
+with pd.ExcelWriter("relatorio-higienizacoes.xlsx") as writer:
+
+    tabela[prev_periodo].to_excel(writer, sheet_name="Higienizações preventivas", columns=["tag", "ambiente", "data_preventiva"], index=False, header=True)
+
+    tabela[quim_periodo].to_excel(writer, sheet_name="Higienizações químicas", columns=["tag", "ambiente", "data_quimica"], index=False, header=True)

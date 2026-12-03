@@ -13,8 +13,13 @@ Projeto estruturado na linguagem Python que lê uma planilha de manutenções pr
 3. Execute: `py manutencao-hospital.py`
 
 ## Status
-Em desenvolvimento. O sistema lê a planilha, acessa colunas, indica quais e quantas máquinas passaram por higienização química e preventiva, bem como quantas ainda não passaram. Além disso, filtra as manutenções por dia e períodos.
-Próximo passo: Gerar um relatório em Excel.
+Em desenvolvimento. O sistema já:
+- lê a planilha de manutenções;
+- indica quais e quantas máquinas passaram por higienização química e preventiva;
+- filtra as manutenções por dia e períodos;
+- gera um relatório em Excel com uma aba para cada tipo de higienização.
+
+Próximo passo: transformar a leitura de período e geração de relatórios em funções.
 
 ## Observação
 Todos os dados da planilha são fictícios.
