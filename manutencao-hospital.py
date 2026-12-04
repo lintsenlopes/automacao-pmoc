@@ -6,7 +6,7 @@ tabela = pd.read_excel("manutencao-hospital.xlsx", header = 1) # O header mostra
 maq_total= len(tabela)
 
 # Verifica higienizações preventivas
-
+"""
 print("-------- HIGIENIZAÇÕES PREVENTIVAS --------")
 prev_feita = tabela.dropna(subset = ["data_preventiva"])
 
@@ -53,9 +53,43 @@ tabela["data_preventiva"] = tabela["data_preventiva"].dt.date
 tabela["data_quimica"] = tabela["data_quimica"].dt.date 
 
 # Gera o relatório em excel
-#"relatorio-higienizacoes.xlsx", sheet_name="RELATÓRIO DE HIGIENIZAÇÕES", index=False, header=True)
+
 with pd.ExcelWriter("relatorio-higienizacoes.xlsx") as writer:
 
     tabela[prev_periodo].to_excel(writer, sheet_name="Higienizações preventivas", columns=["tag", "ambiente", "data_preventiva"], index=False, header=True)
 
     tabela[quim_periodo].to_excel(writer, sheet_name="Higienizações químicas", columns=["tag", "ambiente", "data_quimica"], index=False, header=True)
+    """
+def determina_periodo():
+    print("---- Indique o período das higienizações que deseja filtrar ----")
+    inicio = input("Data inicial [YYYY-MM-DD]:\n")
+    fim = input("Data final [YYYY-MM-DD]:\n")
+
+    return inicio, fim
+
+inicio, fim = determina_periodo()
+print(inicio, fim)
+
+def filtra_higienizacoes(tabela, inicio, fim):
+
+    prev_periodo = (tabela["data_preventiva"] >= inicio) & (tabela["data_preventiva"] <= fim) 
+    quim_periodo = (tabela["data_quimica"] >= inicio) & (tabela["data_quimica"] <= fim)
+
+    print(tabela[filtro][["tag", "ambiente", "data_preventiva", "data_quimica"]])
+    return prev_periodo, quim_periodo
+
+filtra_higienizacoes(tabela, inicio, fim)
+print(tabela[prev_periodo])
+print(tabela[quim_periodo])
+
+def gera_relatorio(tabela, prev_periodo, quim_periodo):
+    with pd.ExcelWriter("relatorio-higienizacoes.xlsx") as writer:
+
+        tabela["data_preventiva"] = tabela["data_preventiva"].dt.date
+        tabela["data_quimica"] = tabela["data_quimica"].dt.date 
+        
+        tabela[prev_periodo].to_excel(writer, sheet_name="Higienizações preventivas", columns=["tag", "ambiente", "data_preventiva"], index=False, header=True)
+
+        tabela[quim_periodo].to_excel(writer, sheet_name="Higienizações químicas", columns=["tag", "ambiente", "data_quimica"], index=False, header=True)
+
+gera_relatorio(tabela, prev_periodo, quim_periodo)        
